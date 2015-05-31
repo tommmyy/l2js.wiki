@@ -28,11 +28,11 @@ Jazyk L2 podporuje pouze jediný datový typ. Do proměnných a argumentů symbo
 Příkazy
 V jazyce L2 se veškeré příkazy musí oddělovat středníkem. Z příkladu Příklad 4.4 vyplývá, že jako příkaz je brána i deklarace L-systému. Stejné pravidlo platí pro deklarace L-skriptu nebo abecedy.
 
-		lsystem MyLSystem(A(1), 3) using Turtle2D {
-   $a=3;
-   // tělo L-systému
-};
-main call MyLSystem();
+    lsystem MyLSystem(A(1), 3) using Turtle2D {
+        $a=3;
+        // tělo L-systému
+    };
+    main call MyLSystem();
   
 ## Operátory a výrazy
 Prvním operátorem v jazyce L2 je operátor přiřazení. Má podobu rovnítka (=) a přiřazuje hodnotu na pravé straně do proměnné na pravé straně.
