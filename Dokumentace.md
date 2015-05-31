@@ -159,7 +159,7 @@ Syntaxe pro interpretační pravidla je vždy až na operátor shodná. Následu
         F(a) -h> F($_step * $a, $_stroke, $_color);
         L -h> L($_angle);
         R -h> R($_angle);
-   };
+    };
 
 Jazyk podporuje stochasticky generovaná pravidla. Syntaxe následníka pak vypadá následně:
 
@@ -200,7 +200,7 @@ Nyní je již možné uvést kompletní příklad L-skriptu, který generuje Koc
         alphabet Turtle2D {
             F, L, R
         };
-
+        
         $scale = 1;
         lsystem KochFlake(F(1) R R F(1) R R F(1), 3) using Turtle2D {
             $_step = 0.1 * $scale;
@@ -216,7 +216,6 @@ Nyní je již možné uvést kompletní příklad L-skriptu, který generuje Koc
         };
         main call KochFlake();
     };
-
     derive KochFlakeScript;
 
 ## Kontext proměnných
@@ -224,4 +223,4 @@ Jazyk L2 je jazyk s lexikálním určením doby platnosti proměnných, stejně 
 
 ## Include
 Dalším příkazem jazyka L2 je možné vkládat obsah souborů obsahujících kód v L2 do druhého. Syntakticky je tento příkaz určen klíčovým slovem `include`, za kterým následuje jméno souboru v jednoduchých nebo složených uvozovkách:
-    include 'název_souboru';
+     include 'název_souboru';
