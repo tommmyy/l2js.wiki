@@ -17,19 +17,19 @@ Jazyk L2 podporuje řádkové komentáře. Všechny znaky za symbolem // jsou a�
 ## Klíčová slova
 Následuje seznam klíčových slov, která nesmí být využívány jako identifikátory.
 
-* lscript
-* lsystem
-* alphabet
-* using	
-* sublsystem¨
-* call
-* main
-* derive
-* include
+* `lscript`
+* `lsystem`
+* `alphabet`
+* `using`
+* `sublsystem`
+* `call`
+* `main`
+* `derive`
+* `include`
 
 ## Datové typy
 Jazyk L2 podporuje pouze jediný datový typ. Do proměnných a argumentů symbolů lze předávat pouze číselné hodnoty s plovoucí řádovou čárkou. 
-Příkazy
+## Příkazy
 V jazyce L2 se veškeré příkazy musí oddělovat středníkem. Z příkladu Příklad 4.4 vyplývá, že jako příkaz je brána i deklarace L-systému. Stejné pravidlo platí pro deklarace L-skriptu nebo abecedy.
 
     lsystem MyLSystem(A(1), 3) using Turtle2D {
@@ -49,27 +49,34 @@ Výrazy stejně jako v jiných programovacích jazycích slouží pro určení v
     $a = $r * ($r + 1);
 
 Speciální operátory pro definici přepisovacího pravidla (-->, -h>) budou popsány dále.
+
 ## Funkce
 Jelikož jazyk L2 v současnosti podporuje pouze číselné hodnoty, omezuje tak práci s barvami, které jsou důležitou součástí při grafické interpretaci. Pro kompenzaci tohoto omezení byly vestavěny globální pomocné funkce, se kterými je možné s barvami pracovat. Dále byly implementovány další matematické funkce. Identifikátory těchto pomocných funkcí začínají dvojitým podtržítkem (__).
+
 ### __rgb
 Přebírá čtyři argumenty. První tří označují hodnotu kanálů pro definici barvy v modelu RGB v intervalu hodnot <0,255>. Čtvrtý argument obsahuje hodnotu alfa kanálu, který určuje průhlednost barvy: 0 – zcela průhledná barva, 255 – zcela neprůhledná barva. 
 Výstupem funkce je číslo, které kóduje barvu do intervalu <0,1).
 
 ### __hsv
-Stejně jako __rgb přebírá čtyři argumenty, funkce ale předpokládá předání hodnot kanálů pro model HSV. První argument – Hue je v intervalu <0,360), druhý a třetí argument pro Saturation a Value pak v rozsahu <0,1). Čtvrtý argument má stejný význam jako u __rgb.
+Stejně jako `__rgb` přebírá čtyři argumenty, funkce ale předpokládá předání hodnot kanálů pro model HSV. První argument – Hue je v intervalu <0,360), druhý a třetí argument pro Saturation a Value pak v rozsahu <0,1). Čtvrtý argument má stejný význam jako u __rgb.
 Výstupem funkce je číslo, které kóduje barvu do intervalu <0,1).
 ### __xC
 Funkce umožňuje násobit číslo reprezentující barvu skalárem. Například výstup výrazu:
-__xC(255, __rgb(1, 1, 1, 1))
+
+    __xC(255, __rgb(1, 1, 1, 1))
 
 představuje neprůhlednou bílou barvu.
+
 ### __XC
 Funkce násobí dvě čísla reprezentující barvu po složkách. Například výstup výrazu:
+
 __XC(__rgb(255, 255, 1, 1), __rgb(1, 1, 255, 255))
 
 představuje neprůhlednou bílou barvu.
+
 ### __random
 Funkce nepřebírá žádný parametr a vrací náhodnou hodnotu z intervalu <0;1).
+
 ### __pow
 Funkce vrací první předaný argument umocněný mocnitelem předaným jako druhý argument funkce.
 Moduly a řetězce
@@ -91,14 +98,15 @@ Jak bylo řečeno výše, moduly s argumenty se mohou vyskytovat v řetězcích 
     F L F()R()R F()L F; 
 
 ## Zásobníkové symboly
-Řetězce v jazyce L2 obsahují speciální moduly, které rozšiřují základní funkcionalitu L-systémů. Prvními z nich jsou symboly zásobníku, viz kapitolu Grafická interpretace.  Symboly [ a ] by v L2 nebyly validní, viz výše, bez vnitřní syntaktické podpory kompilátoru; vestavěná podpora navíc validuje správné uzavření zásobníku v daném řetězci. Řetězec:
+Řetězce v jazyce L2 obsahují speciální moduly, které rozšiřují základní funkcionalitu L-systémů. Prvními z nich jsou symboly zásobníku, viz kapitolu Grafická interpretace.  Symboly `[` a `]` by v L2 nebyly validní bez vnitřní syntaktické podpory kompilátoru; vestavěná podpora navíc validuje správné uzavření zásobníku v daném řetězci. Řetězec:
 
      F($a/2)][ L($angle) F($a/2);
 
-by byl bez této kontroly validní. Symboly zásobníku pak navíc vytvářejí podstromy AST reprezentující následníky přepisovacích pravidel a je tak usnadněno genetické křížení pravidel, viz kapitolu Evolver.
+by byl bez této kontroly validní. Symboly zásobníku pak navíc vytvářejí podstromy AST reprezentující následníky přepisovacích pravidel a je tak usnadněno genetické křížení pravidel.
+
 ## Sub-L-systémy a přímá volání
-Další speciální symboly umožňují volání derivace dalšího L-systému přímo při derivaci řetězce. Prvním z nich je symbol sublsystem, který umožňuje podporu Sub-L-systémů podobně, jako definoval [21]. Tento symbol onačí následující modul jako volání Sub-L-systému.
-Následník v pravidle  p_11 z příkladu Příklad 2.9 lze v jazyce L2 zapsat následovně:
+Další speciální symboly umožňují volání derivace dalšího L-systému přímo při derivaci řetězce. Prvním z nich je symbol sublsystem, který umožňuje podporu Sub-L-systémů. Tento symbol označí následující modul jako volání Sub-L-systému.
+Následník v pravidle lze v jazyce L2 zapsat následovně:
 
     I [ sublsystem I(B, 1)] A;
 
@@ -107,12 +115,12 @@ Jazyk L2 podporuje vynechání argumentů při Sub-L-systémovém i při přím�
     sublsystem I(, 2);
 
 způsobí volání L-systému I s jeho v deklaraci definovaným axiomem. Dále způsobí, že při každé derivaci řetězce se uskuteční dvě iterace sub-L-systému. Druhý argument může nabývat pouze celočíselné kladné hodnoty a podobně jako s axiomem, lze vynechat.
-Nový způsob, kterým L2 nabízí volání derivace přímo z řetězce, je přímé volání L-systému. Syntaxe je podobná jako u volání sub-L-systému, ale s klíčovým slovem call:
+Nový způsob, kterým L2 nabízí volání derivace přímo z řetězce, je přímé volání L-systému. Syntaxe je podobná jako u volání sub-L-systému, ale s klíčovým slovem `call`:
 
     I [ call I(B, 1)] A;
 
 Toto volání nezpůsobí oddělenou derivaci rodičovského a synovského L-systému, ale výsledek derivace L-systému I je přímo vložen do řetězce, ze kterého je přímé volání uskutečněno. Při další derivaci se na tyto symboly aplikují přepisovacího pravidla rodiče, nikoli L-systému I.
-Pokud bychom využili přímého volání místo volání v rámci sub-L-systému v příkladu Příklad 2.10, pak by druhá iterace zapásaná v L2 vypadala takto:
+Pokud bychom využili přímého volání místo volání v rámci sub-L-systému v následujícím příkladu, by pak druhá iterace zapsaná v L2 vypadala takto:
 
      I [ B I ] I [ call I(B, 1)] A;
 
@@ -124,6 +132,7 @@ Deklarace abecedy slouží pro určení abeced, které bude program v následný
     };
 
 Vyjmenování symbolů není povinné, ale v budoucnosti bude sloužit pro odlišení uživatelských symbolů od symbolů, které mají interpretační význam. Deklarace abecedy může proběhnout v globálním kontextu programu i v kontextu L-skriptu.
+
 ## L-systém
 L-systém je základní stavební jednotkou v jazyce L2. Syntaxe vypadá následovně:
 
@@ -136,9 +145,10 @@ V těle L-systému lze iniciovat proměnné a deklarovat přepisovací pravidla,
 
 ##Přepisovací pravidla
 Jazyk L2 podporuje dva druhy pravidel, pravidla klasická, označme je jako schématická a pravidla interpretační, viz kapitolu L+C. Pro jejich deklaraci se používají operátory --> pro pravidla schématická a –h> pro pravidla interpretační. Syntaxe pravidla vypadá následně:
+
      Přechůdce --> následník;
 
-Syntaxe pro interpretační pravidla je vždy až na operátor shodná. Příklad Příklad 4.7  ukazuje L-systém pro generování Kochovy vločky s použitím schematických a interpretačních pravidel.
+Syntaxe pro interpretační pravidla je vždy až na operátor shodná. Následující příklad ukazuje L-systém pro generování Kochovy vločky s použitím schematických a interpretačních pravidel.
 
     lsystem KochFlake(F(1) R R F(1) R R F(1), 3) using Turtle2D {
         $_step = 0.1;
@@ -152,6 +162,7 @@ Syntaxe pro interpretační pravidla je vždy až na operátor shodná. Příkla
    };
 
 Jazyk podporuje stochasticky generovaná pravidla. Syntaxe následníka pak vypadá následně:
+
     řetězec1 : pravděpodobnost1 | řetězec2 : pravděpodobnost2 | …
 
 Jazyk podporuje zadání několika následníků pro stejného předka a to dvěma způsoby:
@@ -167,7 +178,7 @@ Předchozí způsoby lze kombinovat. Příklady Příklad 4.8  a Příklad 4.9 j
 Pravděpodobnost vybrání pravidla je dána vztahem v definici Definice 4.1, ze které je vidět, že pravděpodobnostní číslo nemusí být pouze z intervalu <0,1).
 
 ## L-skript
-L-skripty v jazyce L2 slouží pro logické zapouzdření L-systémů, které mezi sebou mají logickou vazbu a mohou se při derivaci využívat v rámci volaní přes příkaz call nebo sublsystem. Následuje syntaxe L-skriptu:
+L-skripty v jazyce L2 slouží pro logické zapouzdření L-systémů, které mezi sebou mají logickou vazbu a mohou se při derivaci využívat v rámci volaní přes příkaz `call` nebo `sublsystem`. Následuje syntaxe L-skriptu:
 
     lscript ID_L_skriptu {
         // tělo L-skriptu
@@ -176,14 +187,14 @@ L-skripty v jazyce L2 slouží pro logické zapouzdření L-systémů, které me
         main call ID_lsystemu();
     };
 
-Klíčové slovo `lscript`  následuje identifikátor a blok těla L-skriptu.  Tělo L-skriptu musí obsahovat přímé volání L-systému, který má být spuštěn jako první při zavolání derivace skriptu. Přímé volání předchází klíčové slovo main a značí ho jako hlavní. Z povinnosti uvést hlavní volání vyplývá, že L-skript musí obsahovat minimálně jednu deklaraci L-systému obsaženého právě v hlavním volání.
+Klíčové slovo `lscript`  následuje identifikátor a blok těla L-skriptu.  Tělo L-skriptu musí obsahovat přímé volání L-systému, který má být spuštěn jako první při zavolání derivace skriptu. Přímé volání předchází klíčové slovo `main` a značí ho jako hlavní. Z povinnosti uvést hlavní volání vyplývá, že L-skript musí obsahovat minimálně jednu deklaraci L-systému obsaženého právě v hlavním volání.
 
 ## Spuštění derivace
-Spuštění derivace je uskutečněno příkazem derive, za kterým následuje identifikátor L-skriptu:
+Spuštění derivace je uskutečněno příkazem `derive`, za kterým následuje identifikátor L-skriptu:
 
     derive ID_L_skriptu;
 
-Nyní je již možné uvést kompletní příklad L-skriptu, který generuje Kochovu vločku, viz příklad Příklad 4.10. Příkaz derive může být použit pouze v globálním kontextu programu.
+Nyní je již možné uvést kompletní příklad L-skriptu, který generuje Kochovu vločku. Příkaz `derive` může být použit pouze v globálním kontextu programu.
 
     lscript KochFlakeScript {
         alphabet Turtle2D {
@@ -209,7 +220,8 @@ Nyní je již možné uvést kompletní příklad L-skriptu, který generuje Koc
     derive KochFlakeScript;
 
 ## Kontext proměnných
-Jazyk L2 je jazyk s lexikálním určením doby platnosti proměnných , stejně jako jazyk C nebo JavaScript. Takové jazyky se vyznačují tím, že proměnné patří do lexikálního kontextu programu. Nový kontext je tvořen každým blokem kódu (značeným složenými závorkami) a následníkem v přepisovacích pravidlech. Rozdíl od ostatních jazyků s lexikálním určením doby platnosti spočívá ovšem v tom, že není možné modifikovat proměnnou, která patří do nadřazeného kontextu. Pokud překladač identifikuje počátek nového bloku, pak do jeho kontextu zkopírován kontext nadřazený a nový kontext pracuje pouze s touto kopií.
+Jazyk L2 je jazyk s lexikálním určením doby platnosti proměnných, stejně jako jazyk C nebo JavaScript. Takové jazyky se vyznačují tím, že proměnné patří do lexikálního kontextu programu. Nový kontext je tvořen každým blokem kódu (značeným složenými závorkami) a následníkem v přepisovacích pravidlech. Rozdíl od ostatních jazyků s lexikálním určením doby platnosti spočívá ovšem v tom, že není možné modifikovat proměnnou, která patří do nadřazeného kontextu. Pokud překladač identifikuje počátek nového bloku, pak do jeho kontextu zkopírován kontext nadřazený a nový kontext pracuje pouze s touto kopií.
+
 ## Include
 Dalším příkazem jazyka L2 je možné vkládat obsah souborů obsahujících kód v L2 do druhého. Syntakticky je tento příkaz určen klíčovým slovem `include`, za kterým následuje jméno souboru v jednoduchých nebo složených uvozovkách:
-include 'název_souboru';
+    include 'název_souboru';
