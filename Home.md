@@ -1,4 +1,4 @@
-Syntaxe a konstrukty jazyka
+# Syntaxe a konstrukty jazyka
 Identifikátory
 Identifikátory v jazyce L2 slouží pro pojmenování L-skriptů, L-systémů, parametrů předchůdců přepisovacích pravidel, proměnných a funkcí. Názvy jsou citlivé na velká a malá písmena. 
 Pro identifikátory dále platí následující pravidla:
