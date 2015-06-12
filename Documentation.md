@@ -76,25 +76,29 @@ Output is the number within interval [0, 1].
 Same as `__rgb` but $h, $s, $v references for the channels of HSV color model.
 
 ### __xC
-Function is used for scalar multiplication of color (represented by __rgb of __hsv). For example:
+Function is used for scalar multiplication of color (represented by __rgb or __hsv). For example:
 
     __xC(255, __rgb(1, 1, 1, 1))
 
 is equivalent for the visible white color.
 
 ### __XC
-Function multiplies two colors channel by chanel. For example result of:
+Function multiplies two colors (represented by __rgb or __hsv) channel by chanel. For example result of:
 
 __XC(__rgb(255, 255, 1, 0), __rgb(1, 1, 255, 255))
 
 is transparent black color.
 
 ### __random
-Funkce nepřebírá žádný parametr a vrací náhodnou hodnotu z intervalu <0;1).
+Function returns random value within interval [0;1).
 
 ### __pow
-Funkce vrací první předaný argument umocněný mocnitelem předaným jako druhý argument funkce.
-Moduly a řetězce
+
+   __pow($base, $power)
+
+Returns $base raised to the $power exponent.
+
+## Modules and Strings
 Pojmy modul a řetěz mají stejný význam jako v teorii L-systémů, viz výše kapitolu L-systémy. Rozlišujeme dva druhy modulů:
 * moduly s parametry,
 * moduly s argumenty (aktuálními parametry).
