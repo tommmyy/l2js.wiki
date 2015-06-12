@@ -175,30 +175,30 @@ In contrast with `sublsystem` the result of sub-L-system derivation is used as p
 // TODO: example
 
 ## Alphabet
-Deklarace abecedy slouží pro určení abeced, které bude program v následných L-skriptech využívat. Syntaxi pro definici abecedy vypadá následně:
+_Work in progress._
 
-    alphabet id_abecedy {
-        id_symbolu1, id_symbolu2
+## L-syste
+L-systems is the basic unit of the language, see:
+
+    lsystem MyLSystem([axiom], [iterationNumber]) using AlphabetId {
+       // body
     };
 
-Vyjmenování symbolů není povinné, ale v budoucnosti bude sloužit pro odlišení uživatelských symbolů od symbolů, které mají interpretační význam. Deklarace abecedy může proběhnout v globálním kontextu programu i v kontextu L-skriptu.
+Keyword `lsystem` is followed by its identifier. Within parenthesis there are two parameters. First is string representing the axiom of L-system. Second is the number of iteration done by complete derivaton.
+After `using` keyword is identifier of alphabet. The the block of definition of L-system is border by the curly brackets.
+The L-system definition block or simply body of L-system can contain rewriting rules and local variables.
 
-## L-systém
-L-systém je základní stavební jednotkou v jazyce L2. Syntaxe vypadá následovně:
+## Rewriting rules
 
-    lsystem ID_l_systemu(axiom, počet_iterací) using ID_abecedy {
-       // Tělo L-systému
-    };
+Se support both classical production rule (_schematic_) and interpretation rules. 
 
-Za klíčovým `lsystem` následuje jeho identifikátor. V kulatých závorkách je jako první argument řetězec, určující axiom L-systému, druhý argument pak určuje počet derivací, které je třeba při spuštění vykonat. Následuje klíčové slovo using, za kterým je uveden identifikátor abecedy, kterou L-systém používá. Příkazy ve složených závorkách pak určují tělo L-systému.
-V těle L-systému lze iniciovat proměnné a deklarovat přepisovací pravidla, kterým se věnují následující řádky.
+To define schementic rule of L-system we need to use `-->` operator. See:
 
-##Přepisovací pravidla
-Jazyk L2 podporuje dva druhy pravidel, pravidla klasická, označme je jako schématická a pravidla interpretační, viz kapitolu L+C. Pro jejich deklaraci se používají operátory --> pro pravidla schématická a –h> pro pravidla interpretační. Syntaxe pravidla vypadá následně:
+[ancestor] --> [successor];
 
-     Přechůdce --> následník;
+For interpretaion rules we need to use `-h>` operator. Except the operator the syntax for both kinds of productions is identical.
 
-Syntaxe pro interpretační pravidla je vždy až na operátor shodná. Následující příklad ukazuje L-systém pro generování Kochovy vločky s použitím schematických a interpretačních pravidel.
+See example of L-system for derivating of Koch Flake.
 
     lsystem KochFlake(F(1) R R F(1) R R F(1), 3) using Turtle2D {
         $_step = 0.1;
