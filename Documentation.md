@@ -37,7 +37,7 @@ Every statement must end with semicolon including declaration of L-system, L-scr
 
     lsystem MyLSystem(A(1), 3) using Turtle2D {
         $a=3;
-        // tělo L-systému
+        // body
     };
     main call MyLSystem();
   
@@ -45,39 +45,49 @@ Every statement must end with semicolon including declaration of L-system, L-scr
 
 For assignment we use `=`. It assign value on the right side to the variable on the left side.
 
-Dále pak L2 podporuje operátory pro matematické výrazy: 
-* Operátory aditivní (+, -) pro součet a rozdíl, 
-* operátory multiplikativní (*, /) pro součin a dělení.
+Next L2 language supports operators for mathematic formulas:
 
-Výrazy stejně jako v jiných programovacích jazycích slouží pro určení vztahu pro výpočet hodnoty. V jazyce L2 lze ve výrazech používat matematické operátory, proměnné a pro změnu priority výpočtu lze využívat kulaté závorky:
+* additive operators `+`, `-`,
+* multiplicative operators `*`, `/`.
+
+Additionally we can use `(`, `)` for changing of priority. See example below:
 
     $a = $r * ($r + 1);
 
-Speciální operátory pro definici přepisovacího pravidla (-->, -h>) budou popsány dále.
+Special operators for production rules (`-->`, `-h>`) are described next in documentation below.
 
-## Funkce
-Jelikož jazyk L2 v současnosti podporuje pouze číselné hodnoty, omezuje tak práci s barvami, které jsou důležitou součástí při grafické interpretaci. Pro kompenzaci tohoto omezení byly vestavěny globální pomocné funkce, se kterými je možné s barvami pracovat. Dále byly implementovány další matematické funkce. Identifikátory těchto pomocných funkcí začínají dvojitým podtržítkem (__).
+## Functions
+In L2 language for working with colors and mathematic expressions we currently support in-built global functions. 
+Identifiers of global functions always start with double underscore `__`.
 
 ### __rgb
-Přebírá čtyři argumenty. První tří označují hodnotu kanálů pro definici barvy v modelu RGB v intervalu hodnot <0,255>. Čtvrtý argument obsahuje hodnotu alfa kanálu, který určuje průhlednost barvy: 0 – zcela průhledná barva, 255 – zcela neprůhledná barva. 
-Výstupem funkce je číslo, které kóduje barvu do intervalu <0,1).
+
+   __rgb($r, $g, $b, $a)
+
+$r, $g, $b  for red, green, blue channels within interval [0,255]
+$a is alpha channel - 0 for tranparent color, 255 for totally visible color
+
+Output is the number within interval [0, 1].
 
 ### __hsv
-Stejně jako `__rgb` přebírá čtyři argumenty, funkce ale předpokládá předání hodnot kanálů pro model HSV. První argument – Hue je v intervalu <0,360), druhý a třetí argument pro Saturation a Value pak v rozsahu <0,1). Čtvrtý argument má stejný význam jako u __rgb.
-Výstupem funkce je číslo, které kóduje barvu do intervalu <0,1).
+
+   __hsv($h, $s, $v, $a)
+
+Same as `__rgb` but $h, $s, $v references for the channels of HSV color model.
+
 ### __xC
-Funkce umožňuje násobit číslo reprezentující barvu skalárem. Například výstup výrazu:
+Function is used for scalar multiplication of color (represented by __rgb of __hsv). For example:
 
     __xC(255, __rgb(1, 1, 1, 1))
 
-představuje neprůhlednou bílou barvu.
+is equivalent for the visible white color.
 
 ### __XC
-Funkce násobí dvě čísla reprezentující barvu po složkách. Například výstup výrazu:
+Function multiplies two colors channel by chanel. For example result of:
 
-__XC(__rgb(255, 255, 1, 1), __rgb(1, 1, 255, 255))
+__XC(__rgb(255, 255, 1, 0), __rgb(1, 1, 255, 255))
 
-představuje neprůhlednou bílou barvu.
+is transparent black color.
 
 ### __random
 Funkce nepřebírá žádný parametr a vrací náhodnou hodnotu z intervalu <0;1).
