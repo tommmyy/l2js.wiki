@@ -11,13 +11,13 @@ Examples:
 	
     $_variable1, $VARIABLE1, $variable1, Id3nt1f13r
 
-## Komentáře
-Jazyk L2 podporuje řádkové komentáře. Všechny znaky za symbolem // jsou až do konce řádku ignorovány. Viz příklad Příklad 4.3.
+## Comments
+L2 language supports inline comments. All characters after `||` are ignored. See example below.
 
-    // Tento text je komentář
+    // this is comment
 
-## Klíčová slova
-Následuje seznam klíčových slov, která nesmí být využívány jako identifikátory.
+## Keywords
+Below are reserved keywords that cannot be used as identifiers:
 
 * `lscript`
 * `lsystem`
@@ -29,10 +29,11 @@ Následuje seznam klíčových slov, která nesmí být využívány jako identi
 * `derive`
 * `include`
 
-## Datové typy
-Jazyk L2 podporuje pouze jediný datový typ. Do proměnných a argumentů symbolů lze předávat pouze číselné hodnoty s plovoucí řádovou čárkou. 
-## Příkazy
-V jazyce L2 se veškeré příkazy musí oddělovat středníkem. Z příkladu Příklad 4.4 vyplývá, že jako příkaz je brána i deklarace L-systému. Stejné pravidlo platí pro deklarace L-skriptu nebo abecedy.
+## Data Types
+We use just one data type. Variables and arguments can be only real values.
+
+## Statements
+Every statement must end with semicolon including declaration of L-system, L-script or alphabet.
 
     lsystem MyLSystem(A(1), 3) using Turtle2D {
         $a=3;
@@ -40,8 +41,10 @@ V jazyce L2 se veškeré příkazy musí oddělovat středníkem. Z příkladu P
     };
     main call MyLSystem();
   
-## Operátory a výrazy
-Prvním operátorem v jazyce L2 je operátor přiřazení. Má podobu rovnítka (=) a přiřazuje hodnotu na pravé straně do proměnné na pravé straně.
+## Operators and Expressions
+
+For assignment we use `=`. It assign value on the right side to the variable on the left side.
+
 Dále pak L2 podporuje operátory pro matematické výrazy: 
 * Operátory aditivní (+, -) pro součet a rozdíl, 
 * operátory multiplikativní (*, /) pro součin a dělení.
