@@ -7,7 +7,7 @@ and functions. Identifiers are case-senstive. There is couple more rules for nam
 * dollar ($) is first character for variables 
 * the other characters should be letters, numbers or underscores.
 
-Examples
+Examples:
 	
     $_variable1, $VARIABLE1, $variable1, Id3nt1f13r
 
