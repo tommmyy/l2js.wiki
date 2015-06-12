@@ -190,7 +190,9 @@ The L-system definition block or simply body of L-system can contain rewriting r
 
 ## Rewriting rules
 
-Se support both classical production rule (_schematic_) and interpretation rules. 
+### Schematic and Interpretation rules
+Se support both classical production rule (_schematic_) and interpretation rules.
+Interpreation rules differs from schemantic by the time of applying them. Schemantic ones are applyied every iteration of derivation, interpretation ones are applyed only on the end of last iteration.
 
 To define schementic rule of L-system we need to use `-->` operator. See:
 
@@ -211,6 +213,7 @@ See example of L-system for derivating of Koch Flake.
         R -h> R($_angle);
     };
 
+#
 Jazyk podporuje stochasticky generovaná pravidla. Syntaxe následníka pak vypadá následně:
 
     řetězec1 : pravděpodobnost1 | řetězec2 : pravděpodobnost2 | …
