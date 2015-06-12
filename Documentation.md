@@ -148,7 +148,7 @@ We use common used bracket symbols `[` a `]`. L2 validate strings so the number 
 
      F($a/2)][ L($angle) F($a/2);
 
-## Sub-l-systems
+## Sub-L-systems
 Strings can contain special symbols that are replaced by the result of calling another sub-L-system.
 Currently there are two ways of doing it. 
 
@@ -213,24 +213,27 @@ See example of L-system for derivating of Koch Flake.
         R -h> R($_angle);
     };
 
-#
-Jazyk podporuje stochasticky generovaná pravidla. Syntaxe následníka pak vypadá následně:
+# Stochastic rules
+For the one symbol can be defined more than one production. In that case we can determine the probability of applying them. See syntax:
 
-    řetězec1 : pravděpodobnost1 | řetězec2 : pravděpodobnost2 | …
+    [productionString1]: [probability1] | [productionString2]: [probability2] | …
 
-Jazyk podporuje zadání několika následníků pro stejného předka a to dvěma způsoby:
-* explicitně uvést pravidla se stejným následníkem,
-* pomocí operátoru roury (|).
+There are two ways of defining the different rules for the same ancestor:
+* determine rules explicitly,
+* using of `|`.
 
-Předchozí způsoby lze kombinovat. Příklady Příklad 4.8  a Příklad 4.9 jsou si ekvivalentní.
+We can combined them, see:
 
-    A(a) --> B($a/2) | C($a/3);
-    A(a) --> B($a/2); 
+    A(a) --> B($a/2) : 5 | C($a/3);
+
+and
+
+    A(a) --> B($a/2) : 5; 
     A(a) --> C($a/3);
 
-Pravděpodobnost vybrání pravidla je dána vztahem v definici Definice 4.1, ze které je vidět, že pravděpodobnostní číslo nemusí být pouze z intervalu <0,1).
+Both examples are equivalent. Module A(a) have the 5 times higher chance of appling the first rule than the second.
 
-## L-skript
+## L-script
 L-skripty v jazyce L2 slouží pro logické zapouzdření L-systémů, které mezi sebou mají logickou vazbu a mohou se při derivaci využívat v rámci volaní přes příkaz `call` nebo `sublsystem`. Následuje syntaxe L-skriptu:
 
     lscript ID_L_skriptu {
