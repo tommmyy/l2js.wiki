@@ -1,4 +1,6 @@
 # Language Reference
+**work in progress**
+
 ## Identifiers
 We use identifiers for naming of L-scripts, L-systems, module parameters and arguments, variables
 and functions. Identifiers are case-senstive. There is couple more rules for naming:
@@ -142,31 +144,37 @@ First and second string from example below are equivalent to each other:
 
 ## Bracket symbols
 Strings can contain special bracket symbols for the push/pop state of turtle from the buffer.
-We use common used bracket symbols `[` a `]`. L2 validate strings so the number of [ and ] should be the same within the production rule, for example string below is not valid:
+We use common used bracket symbols `[` a `]`. L2 validate strings so the number of [ and ] should be the same within the production rule, for example the string below is not valid:
 
      F($a/2)][ L($angle) F($a/2);
 
-## Sub-L-systémy a přímá volání
-Další speciální symboly umožňují volání derivace dalšího L-systému přímo při derivaci řetězce. Prvním z nich je symbol sublsystem, který umožňuje podporu Sub-L-systémů. Tento symbol označí následující modul jako volání Sub-L-systému.
-Následník v pravidle lze v jazyce L2 zapsat následovně:
+## Sub-l-systems
+Strings can contain special symbols that are replaced by the result of calling another sub-L-system.
+Currently there are two ways of doing it. 
 
-    I [ sublsystem I(B, 1)] A;
+### sublsystem
 
-Jazyk L2 podporuje vynechání argumentů při Sub-L-systémovém i při přímém volání. V tomto případě je pak Sub-L-systém volán podle jeho výchozí deklarace. Zápis:
+Fistly we can use the `sublsystem` statement. Statement is calling derivation of sub-L-system stated after. See:
 
-    sublsystem I(, 2);
+    I [ sublsystem MyLSystem(B, 1)] A;
 
-způsobí volání L-systému I s jeho v deklaraci definovaným axiomem. Dále způsobí, že při každé derivaci řetězce se uskuteční dvě iterace sub-L-systému. Druhý argument může nabývat pouze celočíselné kladné hodnoty a podobně jako s axiomem, lze vynechat.
-Nový způsob, kterým L2 nabízí volání derivace přímo z řetězce, je přímé volání L-systému. Syntaxe je podobná jako u volání sub-L-systému, ale s klíčovým slovem `call`:
+In example is called one derivation of L-system `MyLSystem` with axiom `B`. Each iteration of main L-system other two derivation of sub-L-system are made. 
+// TODO: example
 
-    I [ call I(B, 1)] A;
+To use default axiom must state nothing, see:
 
-Toto volání nezpůsobí oddělenou derivaci rodičovského a synovského L-systému, ale výsledek derivace L-systému I je přímo vložen do řetězce, ze kterého je přímé volání uskutečněno. Při další derivaci se na tyto symboly aplikují přepisovacího pravidla rodiče, nikoli L-systému I.
-Pokud bychom využili přímého volání místo volání v rámci sub-L-systému v následujícím příkladu, by pak druhá iterace zapsaná v L2 vypadala takto:
+    sublsystem MyLSystem(, 2);
 
-     I [ B I ] I [ call I(B, 1)] A;
+### call
 
-## Abeceda
+Second of way of calling sub-L-system within production rule is using `call` statement:
+
+    I [ call MyLSystem(B, 1)] A;
+
+In contrast with `sublsystem` the result of sub-L-system derivation is used as part of the original production string. Result is replacing the place of `call`. During next iteration the productions of the parent L-systems are made instead of the rules of sub-L-system.
+// TODO: example
+
+## Alphabet
 Deklarace abecedy slouží pro určení abeced, které bude program v následných L-skriptech využívat. Syntaxi pro definici abecedy vypadá následně:
 
     alphabet id_abecedy {
