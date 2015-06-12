@@ -85,7 +85,7 @@ is equivalent for the visible white color.
 ### __XC
 Function multiplies two colors (represented by __rgb or __hsv) channel by chanel. For example result of:
 
-__XC(__rgb(255, 255, 1, 0), __rgb(1, 1, 255, 255))
+    __XC(__rgb(255, 255, 1, 0), __rgb(1, 1, 255, 255))
 
 is transparent black color.
 
@@ -94,41 +94,43 @@ Function returns random value within interval [0;1).
 
 ### __pow
 
-   __pow($base, $power)
+    __pow($base, $power)
 
 Returns $base raised to the $power exponent.
 
-## Modules and Strings
+## Modules
 We are supporting two kinds of modules:
 * modules with parameters,
 * modules with arguments.
 
 First kind of modules is usually used on the left side of the production operator (--> of -h>):
 
-   F
+    F
 
 or
 
-   F(a, b, c)
+    F(a, b, c)
 
 We don't use `$` for the paramater identifiers.
 
 Second type of modules is usually used on the right side of the production operator or in axiom definition:
 
-   F
+    F
 
 or
 
-   F($a, $b - 3, $a + $b)
+    F($a, $b - 3, $a + $b)
 
 We use argument identifiers and variables with `$` respectively.
 
-Rules for the modules syntax:
+Rules for the syntax of modules:
 * list of arguments or parameters is optional,
-* mathemetacial expressions and parameters are separeted by comma,
-* parenthesis are optinal for modules without parameters or arguments.
+* mathemetacial expressions and parameters are separated by comma,
+* parenthesis are optional for modules without parameters or arguments.
 
-Modules with arguments or arguments within expressions are ofter used for definition of string of modules.
+## Strings
+
+Modules with arguments or arguments within expressions are ofter used for definition of string of modules (shortly just string).
 Modules must be separated with space if the first modules don't use parenthesis.
 First and second string from example below are equivalent to each other:
 
@@ -138,12 +140,11 @@ First and second string from example below are equivalent to each other:
 
     F L F()R()R F()L F; 
 
-## Zásobníkové symboly
-Řetězce v jazyce L2 obsahují speciální moduly, které rozšiřují základní funkcionalitu L-systémů. Prvními z nich jsou symboly zásobníku, viz kapitolu Grafická interpretace.  Symboly `[` a `]` by v L2 nebyly validní bez vnitřní syntaktické podpory kompilátoru; vestavěná podpora navíc validuje správné uzavření zásobníku v daném řetězci. Řetězec:
+## Bracket symbols
+Strings can contain special bracket symbols for the push/pop state of turtle from the buffer.
+We use common used bracket symbols `[` a `]`. L2 validate strings so the number of [ and ] should be the same within the production rule, for example string below is not valid:
 
      F($a/2)][ L($angle) F($a/2);
-
-by byl bez této kontroly validní. Symboly zásobníku pak navíc vytvářejí podstromy AST reprezentující následníky přepisovacích pravidel a je tak usnadněno genetické křížení pravidel.
 
 ## Sub-L-systémy a přímá volání
 Další speciální symboly umožňují volání derivace dalšího L-systému přímo při derivaci řetězce. Prvním z nich je symbol sublsystem, který umožňuje podporu Sub-L-systémů. Tento symbol označí následující modul jako volání Sub-L-systému.
