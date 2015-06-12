@@ -99,16 +99,38 @@ Function returns random value within interval [0;1).
 Returns $base raised to the $power exponent.
 
 ## Modules and Strings
-Pojmy modul a řetěz mají stejný význam jako v teorii L-systémů, viz výše kapitolu L-systémy. Rozlišujeme dva druhy modulů:
-* moduly s parametry,
-* moduly s argumenty (aktuálními parametry).
+We are supporting two kinds of modules:
+* modules with parameters,
+* modules with arguments.
 
-Syntaxe modulu se skládá z identifikátoru symbolu a argumentů ve formě matematických výrazů oddělených čárkou, resp. parametrů ve formě identifikátorů (bez znaku dolaru). Seznam argumentů, resp. parametrů, je třeba uzavřít do kulatých závorek. Pro moduly platí, že:
-* seznam argumentů, resp. parametrů, je nepovinný;
-* kulaté závorky jsou nepovinné pro moduly bez seznamu argumentů, resp. parametrů.
+First kind of modules is usually used on the left side of the production operator (--> of -h>):
 
-Jak bylo řečeno výše, moduly s argumenty se mohou vyskytovat v řetězcích v roli axiomu nebo následníka přepisovacího pravidla. Moduly s parametry pak v roli předchůdce přepisovacího pravidla.
-Řetězce se pak skládají z modulů s argumenty. Moduly je třeba oddělit mezerou, pokud předcházející modul řetězce nepoužívá závorky. Příklad Příklad 4.6 zobrazuje validní řetězce. První dva jsou si ekvivalentní.
+   F
+
+or
+
+   F(a, b, c)
+
+We don't use `$` for the paramater identifiers.
+
+Second type of modules is usually used on the right side of the production operator or in axiom definition:
+
+   F
+
+or
+
+   F($a, $b - 3, $a + $b)
+
+We use argument identifiers and variables with `$` respectively.
+
+Rules for the modules syntax:
+* list of arguments or parameters is optional,
+* mathemetacial expressions and parameters are separeted by comma,
+* parenthesis are optinal for modules without parameters or arguments.
+
+Modules with arguments or arguments within expressions are ofter used for definition of string of modules.
+Modules must be separated with space if the first modules don't use parenthesis.
+First and second string from example below are equivalent to each other:
 
     F($a/2) L($angle) F($a/2) R($angle) R($angle) F($a/2) L($angle) F($a/2);
 
