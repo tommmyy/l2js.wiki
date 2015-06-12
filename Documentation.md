@@ -234,23 +234,36 @@ and
 Both examples are equivalent. Module A(a) have the 5 times higher chance of appling the first rule than the second.
 
 ## L-script
-L-skripty v jazyce L2 slouží pro logické zapouzdření L-systémů, které mezi sebou mají logickou vazbu a mohou se při derivaci využívat v rámci volaní přes příkaz `call` nebo `sublsystem`. Následuje syntaxe L-skriptu:
+L-scripts are use for logical encapsulation of L-systems. That L-systems can be called by each other with above mentioned statements `call` or `sublsystem`. See syntax:
 
-    lscript ID_L_skriptu {
-        // tělo L-skriptu
-        // inicializace proměnných, deklarace L-systémů, ...
-        // označení prvotního volání při derivaci L-skriptu
-        main call ID_lsystemu();
+    lscript MyLScript {
+        // body
+        // variables, l-systems
+        // marking of the main call
+        main call MyMainLSystem();
     };
 
-Klíčové slovo `lscript`  následuje identifikátor a blok těla L-skriptu.  Tělo L-skriptu musí obsahovat přímé volání L-systému, který má být spuštěn jako první při zavolání derivace skriptu. Přímé volání předchází klíčové slovo `main` a značí ho jako hlavní. Z povinnosti uvést hlavní volání vyplývá, že L-skript musí obsahovat minimálně jednu deklaraci L-systému obsaženého právě v hlavním volání.
+Keyword `lscript` is followed by identifier and block of the L-script (body) bordered by the curly brackets. Body of L-system can contain declaration of variables, definition of L-systems and must contain the determination of main L-system. For that we use `main` keyword followed by `call` or `sublsytem` and name of L-system. Additionaly we can determine axiom and number of iterations.
 
-## Spuštění derivace
-Spuštění derivace je uskutečněno příkazem `derive`, za kterým následuje identifikátor L-skriptu:
+## Launching of derivation
+Start of derivation is done by the `derive` keyword, see:
 
-    derive ID_L_skriptu;
+    derive MyLSystem;
 
-Nyní je již možné uvést kompletní příklad L-skriptu, který generuje Kochovu vločku. Příkaz `derive` může být použit pouze v globálním kontextu programu.
+Keyword `derive` can be used only withing main scope of program.
+
+
+## Kontext proměnných
+Jazyk L2 je jazyk s lexikálním určením doby platnosti proměnných, stejně jako jazyk C nebo JavaScript. Takové jazyky se vyznačují tím, že proměnné patří do lexikálního kontextu programu. Nový kontext je tvořen každým blokem kódu (značeným složenými závorkami) a následníkem v přepisovacích pravidlech. Rozdíl od ostatních jazyků s lexikálním určením doby platnosti spočívá ovšem v tom, že není možné modifikovat proměnnou, která patří do nadřazeného kontextu. Pokud překladač identifikuje počátek nového bloku, pak do jeho kontextu zkopírován kontext nadřazený a nový kontext pracuje pouze s touto kopií.
+
+## Including scripts
+For the including one script to another. It is done by the `include` statement, see:
+
+    include 'název_souboru';
+
+# Examples
+
+## KochFlakeScript 
 
     lscript KochFlakeScript {
         alphabet Turtle2D {
@@ -273,11 +286,3 @@ Nyní je již možné uvést kompletní příklad L-skriptu, který generuje Koc
         main call KochFlake();
     };
     derive KochFlakeScript;
-
-## Kontext proměnných
-Jazyk L2 je jazyk s lexikálním určením doby platnosti proměnných, stejně jako jazyk C nebo JavaScript. Takové jazyky se vyznačují tím, že proměnné patří do lexikálního kontextu programu. Nový kontext je tvořen každým blokem kódu (značeným složenými závorkami) a následníkem v přepisovacích pravidlech. Rozdíl od ostatních jazyků s lexikálním určením doby platnosti spočívá ovšem v tom, že není možné modifikovat proměnnou, která patří do nadřazeného kontextu. Pokud překladač identifikuje počátek nového bloku, pak do jeho kontextu zkopírován kontext nadřazený a nový kontext pracuje pouze s touto kopií.
-
-## Include
-Dalším příkazem jazyka L2 je možné vkládat obsah souborů obsahujících kód v L2 do druhého. Syntakticky je tento příkaz určen klíčovým slovem `include`, za kterým následuje jméno souboru v jednoduchých nebo složených uvozovkách:
-
-    include 'název_souboru';
