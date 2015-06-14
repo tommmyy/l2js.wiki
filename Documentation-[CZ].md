@@ -5,12 +5,12 @@ Pro identifikátory dále platí následující pravidla:
 	prvním znakem může být pouze písmeno nebo podtržítko (_);
 	pro identifikátory proměnných platí, že první písmeno může být pouze znak dolaru ($);
 	ostatní znaky se mohou skládat z písmen, číslic nebo podtržítka.
-Příklad Příklad 4.2 zobrazuje přepisy různých validních identifikátorů, z nichž první tři jsou identifikátory proměnných.
+Příklad níže zobrazuje přepisy různých validních identifikátorů, z nichž první tři jsou identifikátory proměnných.
 	
     $_promenna1, $PROMENNA1, $promena1, Identifikator, identiFikator, Iden_tifikator_2 
 
 ## Komentáře
-Jazyk L2 podporuje řádkové komentáře. Všechny znaky za symbolem // jsou až do konce řádku ignorovány. Viz příklad Příklad 4.3.
+Jazyk L2 podporuje řádkové komentáře. Všechny znaky za symbolem // jsou až do konce řádku ignorovány:
 
     // Tento text je komentář
 
@@ -30,7 +30,7 @@ Následuje seznam klíčových slov, která nesmí být využívány jako identi
 ## Datové typy
 Jazyk L2 podporuje pouze jediný datový typ. Do proměnných a argumentů symbolů lze předávat pouze číselné hodnoty s plovoucí řádovou čárkou. 
 ## Příkazy
-V jazyce L2 se veškeré příkazy musí oddělovat středníkem. Z příkladu Příklad 4.4 vyplývá, že jako příkaz je brána i deklarace L-systému. Stejné pravidlo platí pro deklarace L-skriptu nebo abecedy.
+V jazyce L2 se veškeré příkazy musí oddělovat středníkem včetne deklarace L-systému, L-skriptu a abecedy:
 
     lsystem MyLSystem(A(1), 3) using Turtle2D {
         $a=3;
@@ -89,7 +89,7 @@ Syntaxe modulu se skládá z identifikátoru symbolu a argumentů ve formě mate
 * kulaté závorky jsou nepovinné pro moduly bez seznamu argumentů, resp. parametrů.
 
 Jak bylo řečeno výše, moduly s argumenty se mohou vyskytovat v řetězcích v roli axiomu nebo následníka přepisovacího pravidla. Moduly s parametry pak v roli předchůdce přepisovacího pravidla.
-Řetězce se pak skládají z modulů s argumenty. Moduly je třeba oddělit mezerou, pokud předcházející modul řetězce nepoužívá závorky. Příklad Příklad 4.6 zobrazuje validní řetězce. První dva jsou si ekvivalentní.
+Řetězce se pak skládají z modulů s argumenty. Moduly je třeba oddělit mezerou, pokud předcházející modul řetězce nepoužívá závorky. Příklad níže zobrazuje validní řetězce. První dva jsou si ekvivalentní.
 
     F($a/2) L($angle) F($a/2) R($angle) R($angle) F($a/2) L($angle) F($a/2);
 
@@ -169,13 +169,11 @@ Jazyk podporuje zadání několika následníků pro stejného předka a to dvě
 * explicitně uvést pravidla se stejným následníkem,
 * pomocí operátoru roury (|).
 
-Předchozí způsoby lze kombinovat. Příklady Příklad 4.8  a Příklad 4.9 jsou si ekvivalentní.
+Předchozí způsoby lze kombinovat. První dva řádky s příkladu níže jsou si ekvivalentní.
 
     A(a) --> B($a/2) | C($a/3);
     A(a) --> B($a/2); 
     A(a) --> C($a/3);
-
-Pravděpodobnost vybrání pravidla je dána vztahem v definici Definice 4.1, ze které je vidět, že pravděpodobnostní číslo nemusí být pouze z intervalu <0,1).
 
 ## L-skript
 L-skripty v jazyce L2 slouží pro logické zapouzdření L-systémů, které mezi sebou mají logickou vazbu a mohou se při derivaci využívat v rámci volaní přes příkaz `call` nebo `sublsystem`. Následuje syntaxe L-skriptu:
