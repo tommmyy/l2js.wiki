@@ -261,6 +261,31 @@ For the including one script to another. It is done by the `include` statement, 
 
     include 'název_souboru';
 
+# Alphabets
+
+## Turtle2D
+2D Turtle Interpretation.
+    
+    /* Forward while drawing line*/
+    F($step, $stroke, $color)
+    /* Forward by $step without drawing */
+    f($step)
+    /* Change turtle direction by $angle to the left */
+    L($angle)
+    /* Change turtle directio by $angle to the right */
+    R($angle)
+    /* Push turtle state to the stack */
+    [
+    /* Replace turlte state by the state on the of the stack */
+    ]
+    /* 
+     * Marks beginning of the drawing polygon filled in with $fillColor, 
+     * border by $strokeSize line colored by $strokeColor 
+     */
+    PU($fillColor, $strokeSize, $strokeColor)
+    /* Marks end of the polygon /*
+    PS
+
 # Examples
 
 ## KochFlakeScript 
