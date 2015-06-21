@@ -285,6 +285,8 @@ For the including one script to another. It is done by the `include` statement, 
     PU($fillColor, $strokeSize, $strokeColor)
     /* Marks end of the polygon /*
     PS
+    /* Marks the vertex of polygon */
+    V
 
 # Examples
 
