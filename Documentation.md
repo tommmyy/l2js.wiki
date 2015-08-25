@@ -252,9 +252,10 @@ Start of derivation is done by the `derive` keyword, see:
 
 Keyword `derive` can be used only withing main scope of program.
 
-
-## Kontext proměnných
-Jazyk L2 je jazyk s lexikálním určením doby platnosti proměnných, stejně jako jazyk C nebo JavaScript. Takové jazyky se vyznačují tím, že proměnné patří do lexikálního kontextu programu. Nový kontext je tvořen každým blokem kódu (značeným složenými závorkami) a následníkem v přepisovacích pravidlech. Rozdíl od ostatních jazyků s lexikálním určením doby platnosti spočívá ovšem v tom, že není možné modifikovat proměnnou, která patří do nadřazeného kontextu. Pokud překladač identifikuje počátek nového bloku, pak do jeho kontextu zkopírován kontext nadřazený a nový kontext pracuje pouze s touto kopií.
+## Scope
+L2 language the lexical scope is used - the every inner scope can access to outer scope.
+There is difference between L2 and other languages. The outer scope cannot be modified is readonly.
+New scope is created by the block of L-system or L-script.
 
 ## Including scripts
 For the including one script to another. It is done by the `include` statement, see:
