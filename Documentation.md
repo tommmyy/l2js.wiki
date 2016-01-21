@@ -288,6 +288,8 @@ For the including one script to another. It is done by the `include` statement, 
     PS
     /* Marks the vertex of polygon */
     V
+    /* Creates circle with radius $radius filled with color $color */
+    C($radius, $color)
 
 # Examples
 
